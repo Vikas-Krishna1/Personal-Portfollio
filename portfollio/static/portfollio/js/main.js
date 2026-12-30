@@ -1,5 +1,48 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+        // ----------------------------------
+    // 0. MOBILE NAVIGATION
+    // ----------------------------------
+
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (navToggle && navLinks) {
+        function closeNavigation() {
+            navToggle.setAttribute("aria-expanded", "false");
+            navToggle.setAttribute("aria-label", "Open navigation menu");
+            navLinks.classList.remove("is-open");
+        }
+
+        navToggle.addEventListener("click", () => {
+            const isExpanded =
+                navToggle.getAttribute("aria-expanded") === "true";
+
+            navToggle.setAttribute("aria-expanded", String(!isExpanded));
+            navToggle.setAttribute(
+                "aria-label",
+                isExpanded ? "Open navigation menu" : "Close navigation menu"
+            );
+
+            navLinks.classList.toggle("is-open", !isExpanded);
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", closeNavigation);
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closeNavigation();
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 800) {
+                closeNavigation();
+            }
+        });
+    }
     const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;

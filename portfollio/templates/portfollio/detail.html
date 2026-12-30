@@ -12,8 +12,7 @@
         ← Back to selected work
     </a>
 
-    <div style="margin-top:48px;">
-
+    <div class="project-detail-content">
         <p class="section-label">
             {{ project.get_category_display }} / Engineering case study
         </p>
@@ -70,7 +69,7 @@
 
 
 <!-- PROJECT OVERVIEW -->
-<section class="section" style="background:var(--bg-secondary);">
+<section class="section project-detail-overview">
 
     <div class="site-shell">
 
@@ -288,7 +287,7 @@
 {% with gallery_images=project.gallery.all %}
 {% if gallery_images %}
 
-<section class="section" style="background:var(--bg-secondary);">
+<section class="section project-detail-gallery">
 
     <div class="site-shell">
 
@@ -337,7 +336,7 @@
 
 
 <!-- RETURN -->
-<section class="section site-shell" data-reveal>
+<section class="section site-shell project-detail-return" data-reveal>
 
     <p class="section-label">Continue exploring</p>
 

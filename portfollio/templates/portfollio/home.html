@@ -64,8 +64,8 @@
 
 
 <!-- INTRODUCTION STRIP -->
-<section class="site-shell" aria-label="Portfolio introduction" data-reveal>
-    <div class="section" style="border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+<section class="site-shell intro-section" aria-label="Portfolio introduction" data-reveal>
+    <div class="section intro-content">
         <p class="section-label">The intersection</p>
 
         <h2 class="display-heading">
@@ -73,7 +73,7 @@
             disciplines.
         </h2>
 
-        <p class="body-muted" style="max-width:650px;">
+        <p class="body-muted intro-description">
             My interests sit at the intersection of software engineering,
             infrastructure, embedded systems, robotics, and aerospace.
             I enjoy understanding how individual components come together
@@ -215,7 +215,7 @@
             mindset.
         </h2>
 
-        <div style="max-width:760px; margin-bottom:65px;">
+        <div class="background-description">
             <p class="body-muted">
                 I'm interested in building systems that connect software,
                 hardware, infrastructure, and engineering disciplines.
@@ -315,7 +315,7 @@
 
 
         <!-- EXPERIENCE -->
-        <div class="background-group" style="margin-top:75px;">
+        <div class="background-group background-experience"></div>
 
             <p class="section-label">Experience & leadership</p>
 
@@ -418,30 +418,30 @@
 
     <h2 class="display-heading">Tools & technologies.</h2>
 
-    <div class="projects-grid">
+    <div class="projects-grid toolkit-grid">
 
-        <div>
+        <div class="toolkit-card">
             <h3 class="project-card-title">Languages</h3>
             <p class="body-muted">
                 Python · Java · JavaScript · TypeScript · Swift · SQL
             </p>
         </div>
 
-        <div>
+        <div class="toolkit-card">
             <h3 class="project-card-title">Development</h3>
             <p class="body-muted">
                 React · Next.js · FastAPI · Django · Node.js · SwiftUI
             </p>
         </div>
 
-        <div>
+        <div class="toolkit-card">
             <h3 class="project-card-title">Data & infrastructure</h3>
             <p class="body-muted">
                 PostgreSQL · MongoDB · SQLite · Git · Docker · Linux
             </p>
         </div>
 
-        <div>
+        <div class="toolkit-card">
             <h3 class="project-card-title">Systems</h3>
             <p class="body-muted">
                 Embedded software · Networking · Telemetry ·
@@ -453,9 +453,10 @@
 
 </section>
 
+</section>
 
 <!-- CONTACT -->
-<section class="section site-shell" id="contact" data-reveal>
+<section class="section site-shell contact-section" id="contact" data-reveal>
 
     <p class="section-label">04 / Get in touch</p>
 
@@ -464,7 +465,7 @@
         something.
     </h2>
 
-    <p class="body-muted" style="max-width:580px;">
+    <p class="body-muted contact-description">
         Interested in software engineering, systems engineering,
         aerospace, embedded technologies, or collaborative projects?
         Feel free to connect.
@@ -492,16 +493,15 @@
 
 
 <!-- FOOTER -->
-<footer style="border-top:1px solid var(--line); padding:28px 0;">
+<footer class="site-footer">
 
-    <div class="site-shell"
-         style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:15px;">
+    <div class="site-shell footer-inner">
 
-        <span class="body-muted" style="font-size:0.8rem;">
+        <span class="body-muted footer-meta">
             © {% now "Y" %} Vikas Krishna
         </span>
 
-        <span class="body-muted" style="font-size:0.8rem;">
+        <span class="body-muted footer-meta">
             Software · Hardware · Systems
         </span>
 

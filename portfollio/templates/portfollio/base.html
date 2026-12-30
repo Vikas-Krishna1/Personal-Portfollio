@@ -35,20 +35,32 @@
 </div>
 
     <header class="site-nav">
-        <nav class="site-shell nav-inner" aria-label="Main navigation">
+    <nav class="site-shell nav-inner" aria-label="Main navigation">
 
-            <a class="nav-logo" href="{% url 'home' %}" aria-label="Vikas Krishna home">
-                VK.
-            </a>
+        <a class="nav-logo" href="{% url 'home' %}" aria-label="Vikas Krishna home">
+            VK.
+        </a>
 
-            <div class="nav-links">
-                <a href="{% url 'home' %}#work">Work</a>
-                <a href="{% url 'home' %}#about">About</a>
-                <a href="{% url 'home' %}#contact">Contact</a>
-            </div>
+        <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
-        </nav>
-    </header>
+        <div class="nav-links" id="primary-navigation">
+            <a href="{% url 'home' %}#work">Work</a>
+            <a href="{% url 'home' %}#about">About</a>
+            <a href="{% url 'home' %}#contact">Contact</a>
+        </div>
+
+    </nav>
+</header>
 
     <main>
         {% block content %}{% endblock %}
