@@ -1,34 +1,354 @@
+
 {% extends "portfollio/base.html" %}
 
-{% block content %}
-<section class="py-5">
-  <div class="container">
+{% block title %}{{ project.title }} | Vikas Krishna{% endblock %}
 
-    <a href="/" class="text-decoration-none mb-4 d-inline-block">
-      ← Back to Projects
+{% block content %}
+
+<!-- PROJECT HERO -->
+<section class="section site-shell project-detail-hero" data-reveal>
+
+    <a href="{% url 'home' %}#work" class="project-card-link">
+        ← Back to selected work
     </a>
 
-    <h1 class="fw-bold mb-3">{{ project.title }}</h1>
+    <div class="project-detail-content">
+        <p class="section-label">
+            {{ project.get_category_display }} / Engineering case study
+        </p>
 
-    {% if project.image %}
-    <img src="{{ project.image.url }}"
-         class="img-fluid rounded shadow-sm mb-4"
-         alt="{{ project.title }}">
-    {% endif %}
+        <h1 class="display-heading">{{ project.title }}</h1>
 
-    <!-- Structured Description -->
-    <div class="project-description text-muted">
-      {{ project.description|linebreaks }}
+        {% if project.role %}
+        <p class="body-muted">{{ project.role }}</p>
+        {% endif %}
+
+        <p class="project-detail-intro">
+            {% if project.short_description %}
+                {{ project.short_description }}
+            {% elif project.description %}
+                {{ project.description|truncatechars:250 }}
+            {% endif %}
+        </p>
+
+        <div class="hero-actions">
+
+            {% if project.github_url %}
+            <a href="{{ project.github_url }}"
+               class="button"
+               target="_blank"
+               rel="noopener noreferrer">
+                View source ↗
+            </a>
+            {% endif %}
+
+            {% if project.live_url %}
+            <a href="{{ project.live_url }}"
+               class="button button-outline"
+               target="_blank"
+               rel="noopener noreferrer">
+                Live project ↗
+            </a>
+            {% endif %}
+
+        </div>
+
     </div>
 
-    {% if project.url %}
-    <a href="{{ project.url }}"
-       target="_blank"
-       class="btn btn-dark mt-4">
-      View Project
-    </a>
+    {% if project.image %}
+    <div class="project-detail-cover">
+        <img
+            src="{{ project.image.url }}"
+            alt="{{ project.title }} project cover"
+            fetchpriority="high"
+        >
+    </div>
     {% endif %}
 
-  </div>
 </section>
+
+
+<!-- PROJECT OVERVIEW -->
+<section class="section project-detail-overview">
+
+    <div class="site-shell">
+
+        {% if project.description %}
+        <div data-reveal>
+            <p class="section-label">01 / Overview</p>
+            <h2 class="display-heading">The project.</h2>
+
+            <div class="project-detail-text body-muted">
+                {{ project.description|linebreaks }}
+            </div>
+        </div>
+        {% endif %}
+
+
+        <!-- TECHNOLOGY STACK -->
+        {% with technology_groups=project.technology_groups %}
+        {% if technology_groups %}
+
+        <div class="project-tech-section" data-reveal>
+
+            <div class="project-tech-heading">
+                <p class="section-label">Technologies & tools</p>
+                <h3>Built with.</h3>
+            </div>
+
+            <div class="project-tech-groups">
+
+                {% for group in technology_groups %}
+
+                <div class="project-tech-group">
+
+                    <p class="project-tech-category">
+                        {{ group.label }}
+                    </p>
+
+                    <div class="project-tech-list">
+
+                        {% for technology in group.items %}
+                        <span class="project-tech-tag">
+                            {{ technology.name }}
+                        </span>
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+        {% endwith %}
+
+
+        <!-- GITHUB LANGUAGE DISTRIBUTION -->
+        {% if project.language_distribution %}
+
+        <div class="project-language-section" data-reveal>
+
+            <div class="project-language-heading">
+
+                <div>
+                    <p class="section-label">
+                        GitHub repository analytics
+                    </p>
+
+                    <h3>Code composition.</h3>
+                </div>
+
+                <span class="project-language-caption">
+                    By source bytes
+                </span>
+
+            </div>
+
+            <div class="project-language-list">
+
+                {% for language in project.language_distribution %}
+
+                <div class="project-language-item">
+
+                    <div class="project-language-meta">
+
+                        <span class="project-language-name">
+                            {{ language.name }}
+                        </span>
+
+                        <span class="project-language-value">
+                            {{ language.percentage|floatformat:1 }}%
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="project-language-track"
+                        role="img"
+                        aria-label="{{ language.name }}: {{ language.percentage|floatformat:1 }} percent"
+                    >
+                        <div
+                            class="project-language-fill"
+                            data-width="{{ language.percentage }}"
+                        ></div>
+                    </div>
+
+                    <p class="project-language-bytes">
+                        {{ language.bytes|filesizeformat }}
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% if project.language_stats_updated_at %}
+            <p class="project-language-updated">
+                GitHub statistics last refreshed:
+                {{ project.language_stats_updated_at|date:"M d, Y" }}
+            </p>
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- ENGINEERING CASE STUDY -->
+<section class="section site-shell">
+
+    <div data-reveal>
+
+        <p class="section-label">02 / Engineering process</p>
+
+        <h2 class="display-heading">Behind the build.</h2>
+
+    </div>
+
+
+    {% if project.problem %}
+    <div class="project-detail-section" data-reveal>
+
+        <p class="section-label">The problem</p>
+
+        <div class="project-detail-text body-muted">
+            {{ project.problem|linebreaks }}
+        </div>
+
+    </div>
+    {% endif %}
+
+
+    {% if project.approach %}
+    <div class="project-detail-section" data-reveal>
+
+        <p class="section-label">Approach</p>
+
+        <div class="project-detail-text body-muted">
+            {{ project.approach|linebreaks }}
+        </div>
+
+    </div>
+    {% endif %}
+
+
+    {% if project.architecture %}
+    <div class="project-detail-section" data-reveal>
+
+        <p class="section-label">System architecture</p>
+
+        <div class="project-detail-text body-muted">
+            {{ project.architecture|linebreaks }}
+        </div>
+
+    </div>
+    {% endif %}
+
+
+    {% if project.engineering_decisions %}
+    <div class="project-detail-section" data-reveal>
+
+        <p class="section-label">Engineering decisions</p>
+
+        <div class="project-detail-text body-muted">
+            {{ project.engineering_decisions|linebreaks }}
+        </div>
+
+    </div>
+    {% endif %}
+
+
+    {% if project.outcomes %}
+    <div class="project-detail-section" data-reveal>
+
+        <p class="section-label">Results & outcomes</p>
+
+        <div class="project-detail-text body-muted">
+            {{ project.outcomes|linebreaks }}
+        </div>
+
+    </div>
+    {% endif %}
+
+</section>
+
+
+<!-- PROJECT GALLERY -->
+{% with gallery_images=project.gallery.all %}
+{% if gallery_images %}
+
+<section class="section project-detail-gallery">
+
+    <div class="site-shell">
+
+        <div data-reveal>
+
+            <p class="section-label">03 / Visual documentation</p>
+
+            <h2 class="display-heading">Inside the project.</h2>
+
+        </div>
+
+        <div class="project-gallery">
+
+            {% for item in gallery_images %}
+
+            {% if item.image %}
+
+            <figure class="project-gallery-item" data-reveal>
+
+                <img
+                    src="{{ item.image.url }}"
+                    alt="{{ item.caption|default:project.title }}"
+                    loading="lazy"
+                >
+
+                {% if item.caption %}
+                <figcaption>
+                    {{ item.caption }}
+                </figcaption>
+                {% endif %}
+
+            </figure>
+
+            {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+{% endwith %}
+
+
+<!-- RETURN -->
+<section class="section site-shell project-detail-return" data-reveal>
+
+    <p class="section-label">Continue exploring</p>
+
+    <h2 class="display-heading">
+        More work.<br>
+        More systems.
+    </h2>
+
+    <a href="{% url 'home' %}#work" class="button">
+        Back to portfolio ↗
+    </a>
+
+</section>
+
 {% endblock %}

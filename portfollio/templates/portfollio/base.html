@@ -2,58 +2,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/x-icon" href="{% static 'portfollio/favicon.ico' %}">
-<link rel="icon" type="image/png" sizes="32x32" href="{% static 'portfollio/favicon-32x32.png' %}">
-<link rel="icon" type="image/png" sizes="16x16" href="{% static 'portfollio/favicon-16x16.png' %}">
-<link rel="apple-touch-icon" href="{% static 'portfollio/apple-touch-icon.png' %}">
-<link rel="manifest" href="{% static 'portfollio/site.webmanifest' %}">
-  <style>
-  .element-class {
-  padding-left: 20px;
-  padding-right: 20px;
-}
-</style>
-  <meta charset="utf-8">
-  <title>Vikas Krishna's Portfolio</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101b17">
+    <meta name="description" content="Vikas Krishna — Software, Hardware and Systems Engineering Portfolio.">
+
+    <title>{% block title %}Vikas Krishna | Engineering Portfolio{% endblock %}</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'portfollio/favicon.ico' %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static 'portfollio/apple-touch-icon.png' %}">
+    <link rel="manifest" href="{% static 'portfollio/site.webmanifest' %}">
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap: retained temporarily for project-detail compatibility -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Portfolio stylesheet -->
+    <link rel="stylesheet" href="{% static 'portfollio/css/main.css' %}">
+
+    {% block extra_head %}{% endblock %}
 </head>
 
 <body>
-<nav class="navbar navbar-expand-lg fixed-top">
-  <div class="container">
-
-    <a class="navbar-brand text-light fw-bold" href="/">
-      Vikas Krishna
-    </a>
-
-    <div class="ms-auto d-flex gap-3">
-
-      <a class="nav-link text-light" href="/">Home</a>
-
-     <a class="btn btn-outline-info btn-sm" 
-href="{% static 'portfollio/Vikas Krishna- resume (3).pdf' %}">
-Resume
-</a>
-
-      <a class="btn btn-primary btn-sm"
-         href="https://github.com/Vikas-Krishna1"
-         target="_blank">
-         GitHub
-      </a>
-
-      <a class="btn btn-outline-light btn-sm"
-         href="https://www.linkedin.com/in/vikas-krishna-9b5b862a5/"
-         target="_blank">
-         LinkedIn
-      </a>
-
-    </div>
-
-  </div>
-</nav>
-
-<div class="container pt-5 mt-4">
-  {% block content %}{% endblock %}
+    <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar"></div>
 </div>
+
+    <header class="site-nav">
+    <nav class="site-shell nav-inner" aria-label="Main navigation">
+
+        <a class="nav-logo" href="{% url 'home' %}" aria-label="Vikas Krishna home">
+            VK.
+        </a>
+
+        <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="primary-navigation">
+            <a href="{% url 'home' %}#work">Work</a>
+            <a href="{% url 'home' %}#about">About</a>
+            <a href="{% url 'home' %}#contact">Contact</a>
+        </div>
+
+    </nav>
+</header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block extra_scripts %}{% endblock %}
+
+    <script src="{% static 'portfollio/js/main.js' %}" defer></script>
+
 </body>
 </html>

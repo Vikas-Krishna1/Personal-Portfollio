@@ -105,3 +105,6 @@ htmlcov/
 *.tmp
 *.swp
 *~
+
+# Local database backups and migration exports
+/backups/
