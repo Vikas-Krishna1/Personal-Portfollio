@@ -1,6 +1,7 @@
 
 from django.db import models
 from django.utils import timezone
+from django.core.validators import FileExtensionValidator
 
 
 class Technology(models.Model):
@@ -262,3 +263,26 @@ class Certification(models.Model):
 
     class Meta:
         ordering = ["sort_order", "-issue_date", "-id"]
+class Resume(models.Model):
+    title = models.CharField(
+        max_length=120,
+        default="Professional Resume",
+    )
+    file = models.FileField(
+        upload_to="portfolio/resumes/",
+        validators=[FileExtensionValidator(["pdf"])],
+        help_text="Upload your resume as a PDF.",
+    )
+    is_active = models.BooleanField(default=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def save(self, *args, **kwargs):
+        if self.is_active:
+            Resume.objects.exclude(pk=self.pk).update(is_active=False)
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        ordering = ["-updated_at"]

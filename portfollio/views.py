@@ -1,7 +1,7 @@
 
 from django.db.models import F
 from django.shortcuts import render, get_object_or_404
-from .models import Certification, Education, Experience, Project
+from .models import Certification, Education, Experience, Project, Resume
 
 def home(request):
     projects = (
@@ -35,6 +35,7 @@ def home(request):
             "experiences": experiences,
             "education": education,
             "certifications": certifications,
+            "resume": Resume.objects.filter(is_active=True).first(),
         },
     )
 

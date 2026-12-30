@@ -27,14 +27,23 @@
         </p>
 
         <div class="hero-actions">
-            <a href="#work" class="button">Explore my work ↘</a>
+        <a href="#work" class="button">Explore my work ↘</a>
 
-            <a href="{% static 'portfollio/Vikas Krishna- resume (3).pdf' %}"
-               class="button button-outline"
-               target="_blank"
-               rel="noopener noreferrer">
-                View résumé ↗
-            </a>
+{% if resume and resume.file %}
+    <a href="{{ resume.file.url }}"
+       class="button button-outline"
+       target="_blank"
+       rel="noopener noreferrer">
+        View résumé ↗
+    </a>
+{% else %}
+    <a href="{% static 'portfollio/Vikas Krishna- resume (3).pdf' %}"
+       class="button button-outline"
+       target="_blank"
+       rel="noopener noreferrer">
+        View résumé ↗
+    </a>
+{% endif %}
         </div>
     </div>
 

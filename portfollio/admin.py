@@ -8,6 +8,7 @@ from .models import (
     Project,
     ProjectImage,
     Technology,
+    Resume
 )
 
 
@@ -252,4 +253,21 @@ class CertificationAdmin(admin.ModelAdmin):
             },
         ),
         ("Publishing", {"fields": ("published", "sort_order")}),
+    )
+@admin.register(Resume)
+class ResumeAdmin(admin.ModelAdmin):
+    list_display = ("title", "is_active", "updated_at")
+    list_filter = ("is_active",)
+    search_fields = ("title",)
+    readonly_fields = ("updated_at",)
+
+    fieldsets = (
+        (
+            "Resume",
+            {"fields": ("title", "file", "is_active")},
+        ),
+        (
+            "Record Information",
+            {"fields": ("updated_at",)},
+        ),
     )
