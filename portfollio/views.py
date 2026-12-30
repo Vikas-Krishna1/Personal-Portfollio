@@ -1,9 +1,7 @@
 
 from django.db.models import F
 from django.shortcuts import render, get_object_or_404
-
-from .models import Education, Experience, Project
-
+from .models import Certification, Education, Experience, Project
 
 def home(request):
     projects = (
@@ -24,6 +22,10 @@ def home(request):
         Education.objects.filter(published=True)
         .order_by("sort_order", F("start_date").desc(nulls_last=True))
     )
+    certifications = (
+        Certification.objects.filter(published=True)
+        .order_by("sort_order", F("issue_date").desc(nulls_last=True))
+    )
 
     return render(
         request,
@@ -32,6 +34,7 @@ def home(request):
             "projects": projects,
             "experiences": experiences,
             "education": education,
+            "certifications": certifications,
         },
     )
 

@@ -315,7 +315,7 @@
 
 
         <!-- EXPERIENCE -->
-        <div class="background-group background-experience"></div>
+        <div class="background-group background-experience">
 
             <p class="section-label">Experience & leadership</p>
 
@@ -400,6 +400,59 @@
 
             <p class="body-muted">
                 Experience details coming soon.
+            </p>
+
+            {% endfor %}
+
+        </div>
+                <!-- CERTIFICATIONS -->
+        <div class="background-group background-certifications">
+
+            <p class="section-label">Certifications & professional development</p>
+
+            {% for item in certifications %}
+
+            <article class="background-entry">
+
+                <div class="background-entry-heading">
+                    <div>
+                        <h3 class="project-card-title">
+                            {{ item.name }}
+                        </h3>
+
+                        <p class="body-muted">
+                            {{ item.issuer }}
+                        </p>
+                    </div>
+
+                    {% if item.issue_date %}
+                    <span class="background-entry-date">
+                        {{ item.issue_date|date:"Y" }}
+                    </span>
+                    {% endif %}
+                </div>
+
+                {% if item.description %}
+                <p class="body-muted">
+                    {{ item.description|linebreaksbr }}
+                </p>
+                {% endif %}
+
+                {% if item.credential_url %}
+                <a href="{{ item.credential_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="project-card-link">
+                    View credential ↗
+                </a>
+                {% endif %}
+
+            </article>
+
+            {% empty %}
+
+            <p class="body-muted">
+                Certifications and professional development will appear here.
             </p>
 
             {% endfor %}
