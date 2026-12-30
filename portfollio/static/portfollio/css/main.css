@@ -1130,3 +1130,73 @@ button:focus-visible {
 .project-detail-return {
     border-top: 1px solid var(--line);
 }
+/* GITHUB ACTIVITY */
+
+.github-activity-section .display-heading {
+    margin-bottom: 35px;
+}
+
+.github-activity-panel {
+    padding: clamp(20px, 4vw, 42px);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-card);
+    overflow: hidden;
+}
+
+.github-activity-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.github-activity-header a {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.github-activity-header a:hover {
+    text-decoration: underline;
+}
+
+.github-chart-link {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.github-contribution-chart {
+    display: block;
+    width: 100%;
+    min-width: 600px;
+    height: auto;
+    object-fit: contain;
+}
+
+.github-activity-note {
+    margin-top: 22px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .github-activity-panel {
+        padding: 20px 15px;
+    }
+
+    .github-activity-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .github-contribution-chart {
+        min-width: 560px;
+    }
+}
