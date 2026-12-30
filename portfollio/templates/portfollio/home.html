@@ -1,457 +1,308 @@
 {% extends "portfollio/base.html" %}
 {% load static %}
+
+{% block title %}Vikas Krishna | Software, Hardware & Systems{% endblock %}
+
 {% block content %}
 
-<!-- LIBRARIES -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-
-<script>
-
-document.addEventListener("DOMContentLoaded", function(){
-
-/* ================= TYPING HERO ================= */
-
-new Typed("#typing", {
-strings: [
-"full-stack software",
-"backend systems",
-"scalable APIs",
-"modern web applications"
-],
-typeSpeed: 60,
-backSpeed: 40,
-loop: true
-});
-
-
-/* ================= SKILL BAR ANIMATION ================= */
-
-const bars = document.querySelectorAll(".skill-fill");
-
-const observer = new IntersectionObserver(entries => {
-entries.forEach(entry => {
-if(entry.isIntersecting){
-
-const width = entry.target.dataset.width;
-entry.target.style.width = width;
-
-}
-});
-});
-
-bars.forEach(bar=>{
-observer.observe(bar);
-});
-
-
-/* ================= CHARTS ================= */
-
-const langCtx = document.getElementById("languagesChart");
-
-if(langCtx){
-new Chart(langCtx,{
-type:"pie",
-data:{
-labels:["Python","Java","JavaScript","TypeScript","Swift","SQL"],
-datasets:[{
-data:[25,15,20,10,20,10],
-backgroundColor:[
-"#4CAF50",
-"#FF9800",
-"#2196F3",
-"#9C27B0",
-"#00BCD4",
-"#FFC107"
-]
-}]
-},
-options:{
-plugins:{
-legend:{labels:{color:"#ccd6f6"}}
-}
-}
-});
-}
-
-
-const frameworkCtx = document.getElementById("frameworkChart");
-
-if(frameworkCtx){
-new Chart(frameworkCtx,{
-type:"pie",
-data:{
-labels:["React","Next.js","FastAPI","Django","Node","Express","SwiftUI"],
-datasets:[{
-data:[20,10,15,20,15,10,10],
-backgroundColor:[
-"#61dafb",
-"#000",
-"#009688",
-"#092e20",
-"#8bc34a",
-"#ff5722",
-"#ff4081"
-]
-}]
-},
-options:{
-plugins:{legend:{labels:{color:"#ccd6f6"}}}
-}
-});
-}
-
-
-const toolsCtx = document.getElementById("toolsChart");
-
-if(toolsCtx){
-new Chart(toolsCtx,{
-type:"pie",
-data:{
-labels:["Docker","Git","GitHub","Vercel","Render"],
-datasets:[{
-data:[15,25,25,20,15],
-backgroundColor:[
-"#0db7ed",
-"#f1502f",
-"#24292e",
-"#000",
-"#46e3b7"
-]
-}]
-},
-options:{
-plugins:{legend:{labels:{color:"#ccd6f6"}}}
-}
-});
-}
-
-});
-
-</script>
-
-
-<style>
-
-/* GLOBAL */
-
-html{
-scroll-behavior:smooth;
-}
-
-body{
-background:#0a192f;
-color:#ccd6f6;
-font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto;
-}
-
-
-/* HERO */
-
-.hero-section{
-min-height:90vh;
-display:flex;
-align-items:center;
-}
-
-.hero-title{
-font-size:64px;
-font-weight:700;
-}
-
-.hero-subtitle{
-font-size:40px;
-color:#8892b0;
-}
-
-
-/* GLASS CARDS */
-
-.card{
-background:rgba(255,255,255,0.05);
-backdrop-filter:blur(12px);
-border:1px solid rgba(255,255,255,0.1);
-border-radius:14px;
-transition:all .3s ease;
-}
-
-.card:hover{
-transform:translateY(-8px) scale(1.02);
-box-shadow:0 20px 40px rgba(0,0,0,0.4);
-}
-
-
-/* SKILLS */
-
-.skills-section{
-margin-top:80px;
-}
-
-.skills-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-gap:40px;
-}
-
-.skill{
-margin-bottom:18px;
-}
-
-.skill-bar{
-background:#1a1a1a;
-height:10px;
-border-radius:10px;
-overflow:hidden;
-}
-
-.skill-fill{
-height:10px;
-background:#64ffda;
-width:0;
-transition:width 2s ease;
-}
-
-
-/* CHARTS */
-
-.charts-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:40px;
-margin-top:50px;
-}
-
-.chart-container{
-background:#112240;
-padding:20px;
-border-radius:12px;
-text-align:center;
-}
-
-.chart-container canvas{
-max-width:250px;
-margin:auto;
-}
-
-
-/* PROJECTS */
-
-.project-image{
-width:100%;
-height:170px;
-object-fit:cover;
-border-radius:10px;
-margin-bottom:10px;
-}
-
-
-/* SCROLL ANIMATION */
-
-.fade-up{
-opacity:0;
-transform:translateY(40px);
-transition:all .8s ease;
-}
-
-.fade-up.visible{
-opacity:1;
-transform:translateY(0);
-}
-.projects-section{
-background:#0a192f;
-color:#ccd6f6;
-}
-
-.projects-section p{
-color:#8892b0;
-}
-
-</style>
-
-
 <!-- HERO -->
+<section class="hero site-shell" id="home">
 
-<section class="hero-section container">
+    <div class="hero-copy">
+        <p class="hero-eyebrow">Engineering portfolio · 2026—2029</p>
 
-<div>
+        <h1 class="hero-title">
+            <span>Vikas</span>
+            <span>Krishna.</span>
+        </h1>
 
-<p style="color:#64ffda;">Hello, my name is</p>
+        <p class="hero-subtitle">
+            Software × Hardware × Systems.
+        </p>
 
-<h1 class="hero-title">
-Vikas Krishna
-</h1>
+        <p class="hero-description">
+            I build across software and physical systems —
+            from backend infrastructure and intelligent applications
+            to embedded technologies and aerospace concepts.
+        </p>
 
-<h2 class="hero-subtitle">
-I build <span id="typing"></span>
-</h2>
+        <div class="hero-actions">
+            <a href="#work" class="button">Explore my work ↘</a>
 
-<p style="max-width:600px;color:#8892b0;">
-Computer Science student at
-Stony Brook University building scalable backend systems,
-APIs, and modern full-stack applications.
-</p>
+            <a href="{% static 'portfollio/Vikas Krishna- resume (3).pdf' %}"
+               class="button button-outline"
+               target="_blank"
+               rel="noopener noreferrer">
+                View résumé ↗
+            </a>
+        </div>
+    </div>
 
-<div class="mt-4">
+    <div class="hero-visual">
+        <div class="portrait-frame"></div>
 
-<a class="btn btn-outline-info btn-sm" 
-href="{% static 'portfollio/Vikas Krishna- resume (3).pdf' %}">
-Resume
-</a>
+        <img
+            src="{% static 'portfollio/images/portrait.jpg' %}"
+            alt="Portrait of Vikas Krishna"
+            class="hero-portrait"
+        >
 
-<a href="https://github.com/Vikas-Krishna1"
-class="btn btn-primary" target="_blank">
-GitHub
-</a>
-
-<a href="https://www.linkedin.com/in/vikas-krishna-9b5b862a5/"
-class="btn btn-outline-info" target="_blank">
-LinkedIn
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<!-- SKILLS -->
-
-<section class="skills-section container">
-
-<h2>Technical Skills</h2>
-
-<div class="skills-grid">
-
-<div>
-
-<h3>Languages</h3>
-
-<div class="skill">Python<div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div></div>
-<div class="skill">Java<div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div></div>
-<div class="skill">JavaScript<div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div></div>
-<div class="skill">TypeScript<div class="skill-bar"><div class="skill-fill" data-width="75%"></div></div></div>
-<div class="skill">Swift<div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div></div>
-<div class="skill">SQL<div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div></div>
-
-</div>
-
-
-<div>
-
-<h3>Frameworks</h3>
-
-<div class="skill">React<div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div></div>
-<div class="skill">Next.js<div class="skill-bar"><div class="skill-fill" data-width="75%"></div></div></div>
-<div class="skill">FastAPI<div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div></div>
-<div class="skill">Django<div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div></div>
-<div class="skill">Node<div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div></div>
-<div class="skill">Express<div class="skill-bar"><div class="skill-fill" data-width="75%"></div></div></div>
-<div class="skill">SwiftUI<div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div></div>
-
-</div>
-
-
-<div>
-
-<h3>Databases</h3>
-
-<div class="skill">MongoDB<div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div></div>
-<div class="skill">SQLite<div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div></div>
-<div class="skill">CoreData<div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div></div>
-
-</div>
-
-</div>
-
-
-<div class="charts-grid">
-
-<div class="chart-container">
-<h4>Languages</h4>
-<canvas id="languagesChart"></canvas>
-</div>
-
-<div class="chart-container">
-<h4>Frameworks</h4>
-<canvas id="frameworkChart"></canvas>
-</div>
-
-<div class="chart-container">
-<h4>Tools</h4>
-<canvas id="toolsChart"></canvas>
-</div>
-
-</div>
+        <!-- Decorative flowing line graphic -->
+        <svg class="flow-line flow-line-top"
+             viewBox="0 0 500 400"
+             fill="none"
+             aria-hidden="true">
+            <path d="M10 350 C100 50 180 50 250 200 S400 350 490 30"
+                  stroke="currentColor" stroke-width="1.5"/>
+            <path d="M-10 300 C90 0 190 100 260 230 S410 380 510 70"
+                  stroke="currentColor" stroke-width="1"/>
+            <path d="M30 390 C130 90 220 100 290 250 S420 390 500 120"
+                  stroke="currentColor" stroke-width="1"/>
+        </svg>
+    </div>
 
 </section>
 
 
+<!-- INTRODUCTION STRIP -->
+<section class="site-shell" aria-label="Portfolio introduction">
+    <div class="section" style="border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+        <p class="section-label">The intersection</p>
 
-<!-- GITHUB CONTRIBUTION GRAPH -->
+        <h2 class="display-heading">
+            Building across<br>
+            disciplines.
+        </h2>
 
-<section class="container py-5">
+        <p class="body-muted" style="max-width:650px;">
+            My interests sit at the intersection of software engineering,
+            infrastructure, embedded systems, robotics, and aerospace.
+            I enjoy understanding how individual components come together
+            to form reliable, integrated systems.
+        </p>
+    </div>
+</section>
 
-<h2>GitHub Activity</h2>
 
-<img
-src="https://ghchart.rshah.org/409ba5/Vikas-Krishna1"
-style="width:100%;margin-top:20px;"
-/>
+<!-- SELECTED PROJECTS -->
+<section class="section site-shell" id="work">
+
+    <p class="section-label">01 / Selected work</p>
+
+    <h2 class="display-heading">Things I've built.</h2>
+
+    <p class="body-muted" style="max-width:600px; margin-bottom:42px;">
+        A selection of software projects and technical experiments.
+        Each project represents a different problem, system, or idea
+        I've worked to bring to life.
+    </p>
+
+    <div class="projects-grid">
+
+        {% for project in projects %}
+
+        <article class="project-card">
+
+            {% if project.image %}
+            <img
+                src="{{ project.image.url }}"
+                alt="{{ project.title }} project preview"
+                class="project-card-image"
+                loading="lazy"
+            >
+            {% endif %}
+
+            <div class="project-card-content">
+
+                <h3 class="project-card-title">{{ project.title }}</h3>
+
+                <p class="project-card-description">
+                    {{ project.description|truncatechars:180 }}
+                </p>
+
+                <a href="{% url 'project_detail' project.id %}"
+                   class="project-card-link">
+                    Explore project ↗
+                </a>
+
+                {% if project.url %}
+                <a href="{{ project.url }}"
+                   class="project-card-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    External project ↗
+                </a>
+                {% endif %}
+
+            </div>
+        </article>
+
+        {% empty %}
+
+        <p class="body-muted">
+            Projects are being added. Check back soon.
+        </p>
+
+        {% endfor %}
+
+    </div>
 
 </section>
 
 
+<!-- ABOUT / ENGINEERING -->
+<section class="section" id="about" style="background:var(--bg-secondary);">
 
-<!-- PROJECTS -->
+    <div class="site-shell">
 
-<section class="py-5 projects-section">
+        <p class="section-label">02 / Background</p>
 
-<h2>Projects</h2>
+        <h2 class="display-heading">
+            Engineering<br>
+            mindset.
+        </h2>
 
-<div class="row g-4">
+        <div style="max-width:760px;">
 
-{% for project in projects %}
+            <p class="body-muted">
+                I'm studying Information Systems at Stony Brook University,
+                specializing in System and Network Administration, with a
+                minor in Mechanical Engineering.
+            </p>
 
-<div class="col-md-4">
+            <p class="body-muted">
+                My academic and project interests span software development,
+                computer infrastructure, mechanical design, and the
+                integration of hardware and software.
+            </p>
 
-<div class="card h-100">
+        </div>
 
-{% if project.image %}
-<img src="{{ project.image.url }}" class="project-image">
-{% endif %}
+        <div style="margin-top:65px; border-top:1px solid var(--line); padding-top:35px;">
 
-<div class="card-body">
+            <p class="section-label">Experience / Aerospace</p>
 
-<h5>{{ project.title }}</h5>
+            <h3 class="project-card-title" style="font-size:clamp(2rem,4vw,3.5rem); margin-top:20px;">
+                NASA L'SPACE
+            </h3>
 
-<p>{{ project.description|truncatechars:120 }}</p>
+            <p class="body-muted" style="max-width:760px;">
+                Through NASA L'SPACE, I've contributed to mission-concept
+                development and project coordination, including work as a
+                Command and Data Handling subsystem lead and
+                hardware-software engineer.
+            </p>
 
-<a href="{% url 'project_detail' project.id %}"
-class="btn btn-outline-light btn-sm">
-Details
-</a>
+            <p class="body-muted" style="max-width:760px;">
+                My work has involved spacecraft communications concepts,
+                telemetry and data pipelines, subsystem integration,
+                and mission planning for a lunar science and technology
+                precursor payload.
+            </p>
 
-{% if project.url %}
-<a href="{{ project.url }}" target="_blank"
-class="btn btn-primary btn-sm">
-GitHub
-</a>
-{% endif %}
+        </div>
 
-</div>
-
-</div>
-
-</div>
-
-{% endfor %}
-
-</div>
+    </div>
 
 </section>
 
 
+<!-- TECHNICAL TOOLKIT -->
+<section class="section site-shell">
+
+    <p class="section-label">03 / Technical toolkit</p>
+
+    <h2 class="display-heading">Tools & technologies.</h2>
+
+    <div class="projects-grid">
+
+        <div>
+            <h3 class="project-card-title">Languages</h3>
+            <p class="body-muted">
+                Python · Java · JavaScript · TypeScript · Swift · SQL
+            </p>
+        </div>
+
+        <div>
+            <h3 class="project-card-title">Development</h3>
+            <p class="body-muted">
+                React · Next.js · FastAPI · Django · Node.js · SwiftUI
+            </p>
+        </div>
+
+        <div>
+            <h3 class="project-card-title">Data & infrastructure</h3>
+            <p class="body-muted">
+                PostgreSQL · MongoDB · SQLite · Git · Docker · Linux
+            </p>
+        </div>
+
+        <div>
+            <h3 class="project-card-title">Systems</h3>
+            <p class="body-muted">
+                Embedded software · Networking · Telemetry ·
+                Hardware-software integration
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section class="section site-shell" id="contact">
+
+    <p class="section-label">04 / Get in touch</p>
+
+    <h2 class="display-heading">
+        Let's build<br>
+        something.
+    </h2>
+
+    <p class="body-muted" style="max-width:580px;">
+        Interested in software engineering, systems engineering,
+        aerospace, embedded technologies, or collaborative projects?
+        Feel free to connect.
+    </p>
+
+    <div class="hero-actions">
+
+        <a href="https://github.com/Vikas-Krishna1"
+           class="button"
+           target="_blank"
+           rel="noopener noreferrer">
+            GitHub ↗
+        </a>
+
+        <a href="https://www.linkedin.com/in/vikas-krishna-9b5b862a5/"
+           class="button button-outline"
+           target="_blank"
+           rel="noopener noreferrer">
+            LinkedIn ↗
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid var(--line); padding:28px 0;">
+
+    <div class="site-shell"
+         style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:15px;">
+
+        <span class="body-muted" style="font-size:0.8rem;">
+            © {% now "Y" %} Vikas Krishna
+        </span>
+
+        <span class="body-muted" style="font-size:0.8rem;">
+            Software · Hardware · Systems
+        </span>
+
+    </div>
+
+</footer>
 
 {% endblock %}
