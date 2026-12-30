@@ -1,3 +1,4 @@
+
 {% extends "portfollio/base.html" %}
 {% load static %}
 
@@ -6,8 +7,7 @@
 {% block content %}
 
 <!-- HERO -->
-<section class="hero site-shell" id="home">
-
+<section class="hero site-shell" id="home" data-reveal>
     <div class="hero-copy">
         <p class="hero-eyebrow">Engineering portfolio · 2026—2029</p>
 
@@ -45,9 +45,9 @@
             src="{% static 'portfollio/images/portrait.jpg' %}"
             alt="Portrait of Vikas Krishna"
             class="hero-portrait"
+            fetchpriority="high"
         >
 
-        <!-- Decorative flowing line graphic -->
         <svg class="flow-line flow-line-top"
              viewBox="0 0 500 400"
              fill="none"
@@ -60,12 +60,11 @@
                   stroke="currentColor" stroke-width="1"/>
         </svg>
     </div>
-
 </section>
 
 
 <!-- INTRODUCTION STRIP -->
-<section class="site-shell" aria-label="Portfolio introduction">
+<section class="site-shell" aria-label="Portfolio introduction" data-reveal>
     <div class="section" style="border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
         <p class="section-label">The intersection</p>
 
@@ -85,7 +84,7 @@
 
 
 <!-- SELECTED PROJECTS -->
-<section class="section site-shell" id="work">
+<section class="section site-shell" id="work" data-reveal>
 
     <p class="section-label">01 / Selected work</p>
 
@@ -97,61 +96,115 @@
         I've worked to bring to life.
     </p>
 
-    <div class="projects-grid">
+    <div class="projects-grid project-showcase">
 
         {% for project in projects %}
 
-        <article class="project-card">
+        <article class="project-card" data-reveal>
 
-            {% if project.image %}
-            <img
-                src="{{ project.image.url }}"
-                alt="{{ project.title }} project preview"
-                class="project-card-image"
-                loading="lazy"
+            <a
+                href="{% url 'project_detail' project.slug %}"
+                class="project-card-media"
+                aria-label="Explore {{ project.title }}"
             >
-            {% endif %}
+                {% if project.image %}
+                <img
+                    src="{{ project.image.url }}"
+                    alt="{{ project.title }} project preview"
+                    class="project-card-image"
+                    loading="lazy"
+                >
+                {% else %}
+                <div class="project-card-image project-card-placeholder">
+                    <span>{{ project.title }}</span>
+                </div>
+                {% endif %}
+
+                <span class="project-card-number">
+                    {{ forloop.counter|stringformat:"02d" }}
+                </span>
+            </a>
 
             <div class="project-card-content">
 
-                <h3 class="project-card-title">{{ project.title }}</h3>
+                <div class="project-card-meta">
+                    <span>{{ project.get_category_display }}</span>
+
+                    {% if project.role %}
+                    <span>{{ project.role }}</span>
+                    {% endif %}
+                </div>
+
+                <h3 class="project-card-title">
+                    <a href="{% url 'project_detail' project.slug %}">
+                        {{ project.title }}
+                    </a>
+                </h3>
 
                 <p class="project-card-description">
-                    {{ project.description|truncatechars:180 }}
+                    {% if project.short_description %}
+                        {{ project.short_description|truncatechars:180 }}
+                    {% elif project.description %}
+                        {{ project.description|truncatechars:180 }}
+                    {% else %}
+                        Project details coming soon.
+                    {% endif %}
                 </p>
 
-                <a href="{% url 'project_detail' project.id %}"
-                   class="project-card-link">
-                    Explore project ↗
-                </a>
+                <div class="project-card-actions">
 
-                {% if project.url %}
-                <a href="{{ project.url }}"
-                   class="project-card-link"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    External project ↗
-                </a>
-                {% endif %}
+                    <a
+                        href="{% url 'project_detail' project.slug %}"
+                        class="project-card-link"
+                    >
+                        Explore project <span aria-hidden="true">↗</span>
+                    </a>
 
+                    <div class="project-card-external">
+
+                        {% if project.github_url %}
+                        <a
+                            href="{{ project.github_url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="View {{ project.title }} source code"
+                        >
+                            GitHub ↗
+                        </a>
+                        {% endif %}
+
+                        {% if project.live_url %}
+                        <a
+                            href="{{ project.live_url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="View {{ project.title }} live project"
+                        >
+                            Live demo ↗
+                        </a>
+                        {% endif %}
+
+                    </div>
+
+                </div>
             </div>
+
         </article>
 
         {% empty %}
 
         <p class="body-muted">
-            Projects are being added. Check back soon.
+            Projects will be added soon.
         </p>
 
         {% endfor %}
 
     </div>
-
 </section>
 
 
-<!-- ABOUT / ENGINEERING -->
-<section class="section" id="about" style="background:var(--bg-secondary);">
+<!-- BACKGROUND / EDUCATION / EXPERIENCE -->
+<section class="section" id="about" style="background:var(--bg-secondary);" data-reveal>
 
     <div class="site-shell">
 
@@ -162,43 +215,194 @@
             mindset.
         </h2>
 
-        <div style="max-width:760px;">
+        <div style="max-width:760px; margin-bottom:65px;">
+            <p class="body-muted">
+                I'm interested in building systems that connect software,
+                hardware, infrastructure, and engineering disciplines.
+                My work spans application development, aerospace concepts,
+                network systems, and hardware-software integration.
+            </p>
+        </div>
+
+
+        <!-- EDUCATION -->
+        <div class="background-group">
+
+            <p class="section-label">Education</p>
+
+            {% for item in education %}
+
+            <article class="background-entry">
+
+                <div class="background-entry-heading">
+
+                    <div>
+                        <h3 class="project-card-title">
+                            {{ item.institution }}
+                        </h3>
+
+                        <p class="body-muted">
+                            {{ item.degree }}
+
+                            {% if item.field_of_study %}
+                            · {{ item.field_of_study }}
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <span class="background-entry-date">
+                        {% if item.is_current %}
+                            Current
+                        {% elif item.end_date %}
+                            {{ item.end_date|date:"Y" }}
+                        {% endif %}
+                    </span>
+
+                </div>
+
+                {% if item.start_date or item.end_date %}
+                <p class="body-muted background-entry-location">
+                    {% if item.start_date %}
+                        {{ item.start_date|date:"M Y" }}
+                    {% else %}
+                        Start date not specified
+                    {% endif %}
+
+                    —
+
+                    {% if item.is_current %}
+                        Present
+                    {% elif item.end_date %}
+                        {{ item.end_date|date:"M Y" }}
+                    {% else %}
+                        End date not specified
+                    {% endif %}
+                </p>
+                {% endif %}
+
+                {% if item.location %}
+                <p class="body-muted background-entry-location">
+                    {{ item.location }}
+                </p>
+                {% endif %}
+
+                {% if item.description %}
+                <p class="body-muted">
+                    {{ item.description|linebreaksbr }}
+                </p>
+                {% endif %}
+
+                {% if item.institution_url %}
+                <a href="{{ item.institution_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="project-card-link">
+                    Institution website ↗
+                </a>
+                {% endif %}
+
+            </article>
+
+            {% empty %}
 
             <p class="body-muted">
-                I'm studying Information Systems at Stony Brook University,
-                specializing in System and Network Administration, with a
-                minor in Mechanical Engineering.
+                Education details coming soon.
             </p>
 
-            <p class="body-muted">
-                My academic and project interests span software development,
-                computer infrastructure, mechanical design, and the
-                integration of hardware and software.
-            </p>
+            {% endfor %}
 
         </div>
 
-        <div style="margin-top:65px; border-top:1px solid var(--line); padding-top:35px;">
 
-            <p class="section-label">Experience / Aerospace</p>
+        <!-- EXPERIENCE -->
+        <div class="background-group" style="margin-top:75px;">
 
-            <h3 class="project-card-title" style="font-size:clamp(2rem,4vw,3.5rem); margin-top:20px;">
-                NASA L'SPACE
-            </h3>
+            <p class="section-label">Experience & leadership</p>
 
-            <p class="body-muted" style="max-width:760px;">
-                Through NASA L'SPACE, I've contributed to mission-concept
-                development and project coordination, including work as a
-                Command and Data Handling subsystem lead and
-                hardware-software engineer.
+            {% for item in experiences %}
+
+            <article class="background-entry">
+
+                <div class="background-entry-heading">
+
+                    <div>
+                        <h3 class="project-card-title">
+                            {{ item.organization }}
+                        </h3>
+
+                        <p class="body-muted">
+                            {{ item.role }}
+                        </p>
+                    </div>
+
+                    <span class="background-entry-date">
+                        {% if item.is_current %}
+                            Present
+                        {% elif item.end_date %}
+                            {{ item.end_date|date:"Y" }}
+                        {% endif %}
+                    </span>
+
+                </div>
+
+                {% if item.start_date or item.end_date %}
+                <p class="background-entry-location body-muted">
+
+                    {% if item.start_date %}
+                        {{ item.start_date|date:"M Y" }}
+                    {% else %}
+                        Start date not specified
+                    {% endif %}
+
+                    —
+
+                    {% if item.is_current %}
+                        Present
+                    {% elif item.end_date %}
+                        {{ item.end_date|date:"M Y" }}
+                    {% else %}
+                        End date not specified
+                    {% endif %}
+
+                </p>
+                {% endif %}
+
+                {% if item.location %}
+                <p class="body-muted">
+                    {{ item.location }}
+                </p>
+                {% endif %}
+
+                {% if item.description %}
+                <p class="body-muted">
+                    {{ item.description|linebreaksbr }}
+                </p>
+                {% endif %}
+
+                {% if item.responsibilities %}
+                <div class="body-muted">
+                    {{ item.responsibilities|linebreaksbr }}
+                </div>
+                {% endif %}
+
+                {% if item.organization_url %}
+                <a href="{{ item.organization_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="project-card-link">
+                    Organization website ↗
+                </a>
+                {% endif %}
+
+            </article>
+
+            {% empty %}
+
+            <p class="body-muted">
+                Experience details coming soon.
             </p>
 
-            <p class="body-muted" style="max-width:760px;">
-                My work has involved spacecraft communications concepts,
-                telemetry and data pipelines, subsystem integration,
-                and mission planning for a lunar science and technology
-                precursor payload.
-            </p>
+            {% endfor %}
 
         </div>
 
@@ -208,7 +412,7 @@
 
 
 <!-- TECHNICAL TOOLKIT -->
-<section class="section site-shell">
+<section class="section site-shell" data-reveal>
 
     <p class="section-label">03 / Technical toolkit</p>
 
@@ -251,7 +455,7 @@
 
 
 <!-- CONTACT -->
-<section class="section site-shell" id="contact">
+<section class="section site-shell" id="contact" data-reveal>
 
     <p class="section-label">04 / Get in touch</p>
 

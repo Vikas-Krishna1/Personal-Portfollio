@@ -30,6 +30,9 @@
 </head>
 
 <body>
+    <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar"></div>
+</div>
 
     <header class="site-nav">
         <nav class="site-shell nav-inner" aria-label="Main navigation">
@@ -52,6 +55,8 @@
     </main>
 
     {% block extra_scripts %}{% endblock %}
+
+    <script src="{% static 'portfollio/js/main.js' %}" defer></script>
 
 </body>
 </html>
